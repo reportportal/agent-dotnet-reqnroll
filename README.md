@@ -32,6 +32,9 @@ Example of config file:
 Discover [more](https://github.com/reportportal/commons-net/blob/master/docs/Configuration.md) about configuration.
 
 
+# Reqnroll output
+Messages written with `IReqnrollOutputHelper.WriteLine` and files added with `IReqnrollOutputHelper.AddAttachment` are logged to the current step, scenario or feature.
+
 # Troubleshooting
 All http error messages goes to `ReportPortal.*.log` file.
 

@@ -17,6 +17,8 @@ using ReportPortal.ReqnrollPlugin.EventArguments;
 using ReportPortal.ReqnrollPlugin.Extensions;
 using ReportPortal.ReqnrollPlugin.LogHandler;
 using Reqnroll;
+using Reqnroll.Events;
+using Reqnroll.Infrastructure;
 
 namespace ReportPortal.ReqnrollPlugin
 {
@@ -143,13 +145,14 @@ namespace ReportPortal.ReqnrollPlugin
         }
 
         [BeforeFeature(Order = -20000)]
-        public static void BeforeFeature(FeatureContext featureContext)
+        public static void BeforeFeature(FeatureContext featureContext, ITestThreadExecutionEventPublisher events, IContextManager contextManager)
         {
             try
             {
                 if (_launchReporter != null)
                 {
                     ContextAwareLogHandler.ActiveFeatureContext = featureContext;
+                    OutputForwarder.Subscribe(events, contextManager);
 
                     lock (LockHelper.GetLock(FeatureInfoEqualityComparer.GetFeatureInfoHashCode(featureContext.FeatureInfo)))
                     {
