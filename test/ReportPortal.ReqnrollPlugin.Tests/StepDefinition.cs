@@ -1,12 +1,30 @@
 ﻿using ReportPortal.Shared;
 using Reqnroll;
 using System;
+using System.IO;
 
 namespace ReportPortal.ReqnrollPlugin.IntegrationTests
 {
     [Binding]
     public sealed class StepDefinition
     {
+        private readonly IReqnrollOutputHelper _output;
+
+        public StepDefinition(IReqnrollOutputHelper output)
+        {
+            _output = output;
+        }
+
+        [When("I write to the Reqnroll output and attach a file")]
+        public void WhenIWriteToTheReqnrollOutputAndAttachAFile()
+        {
+            _output.WriteLine("A message written with IReqnrollOutputHelper");
+
+            var path = Path.Combine(Path.GetTempPath(), "reqnroll-attachment.txt");
+            File.WriteAllText(path, "An attachment added with IReqnrollOutputHelper");
+            _output.AddAttachment(path);
+        }
+
         [Given("I have entered (.*) into the calculator")]
         public void GivenIHaveEnteredSomethingIntoTheCalculator(int number)
         {
